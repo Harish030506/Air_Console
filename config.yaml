@@ -1,0 +1,67 @@
+# ─────────────────────────────────────────
+#   Intelligent Air-Console — Config File
+#   Change values here without touching code
+# ─────────────────────────────────────────
+
+camera:
+  device_id: 0                # webcam index (0 = default)
+  width: 640
+  height: 480
+  fps: 30
+
+mediapipe:
+  model_complexity: 0           # 0=fastest, 1=balanced, 2=accurate
+  max_hands: 1
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.6
+
+one_euro_filter:
+  min_cutoff: 1.0               # lower = smoother but more lag
+  beta: 0.05                    # higher = faster response to speed
+  d_cutoff: 1.0
+
+gesture:
+  pinch_threshold: 0.06         # thumb-index distance to trigger pinch
+  ok_hold_frames: 45            # frames to hold OK sign for lock/unlock (~1.5s)
+  open_palm_hold_frames: 30     # frames to hold open palm for play/pause (~1s)
+  double_tap_window: 0.5        # seconds between two pinches = double tap
+  fist_threshold: 0.85          # how curled fingers must be for fist
+  gesture_buffer_size: 8        # majority vote window (frames)
+  gesture_confirm_frames: 3     # frames gesture must persist before confirming
+  wrist_flick_velocity: 0.04    # wrist x-velocity threshold for flick detection
+
+mouse:
+  smoothing: 0.15               # lerp factor for cursor movement (0=frozen, 1=raw)
+  screen_margin: 0.10           # % of frame edges to ignore (prevents edge lock)
+  sniper_speed_threshold: 0.01  # below this velocity = precision mode
+  sniper_multiplier: 0.3        # speed reduction in precision mode
+  normal_multiplier: 1.0
+
+scroll:
+  sensitivity: 25               # scroll units per unit of hand movement
+  dead_zone: 0.02               # minimum movement to trigger scroll
+
+volume:
+  sensitivity: 1.5              # volume change per unit of hand movement
+  min_volume: 0.0
+  max_volume: 1.0
+
+hud:
+  show_landmarks: true
+  show_gesture_label: true
+  show_state: true
+  show_volume_bar: true
+  aura_radius: 40
+  colors:
+    locked:     [0, 0, 220]     # BGR — Red
+    transition: [0, 180, 220]   # BGR — Yellow
+    active:     [0, 220, 60]    # BGR — Green
+
+audio:
+  play_unlock_sound: true
+  unlock_sound_path: "assets/unlock.wav"
+
+debug:
+  enabled: false
+  log_gestures: false
+  log_landmarks: false
